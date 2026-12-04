@@ -1,0 +1,23 @@
+﻿<div class="controles">
+  <div class="buscador">
+    <span>⌕</span>
+    <input
+      type="text"
+      placeholder="Buscar producto por nombre..."
+      [formControl]="busqueda">
+  </div>
+
+  <select [formControl]="categoria" aria-label="Filtrar por categoría">
+    @for (cat of categorias; track cat) {
+      <option [value]="cat">{{ cat }}</option>
+    }
+  </select>
+
+  <select [formControl]="orden" aria-label="Ordenar por precio">
+    <option value="ninguno">Ordenar por precio</option>
+    <option value="menor">Menor a mayor</option>
+    <option value="mayor">Mayor a menor</option>
+  </select>
+
+  <button type="button" (click)="limpiarFiltros()">Limpiar</button>
+</div>

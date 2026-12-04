@@ -1,0 +1,62 @@
+﻿:host { display: block; }
+
+.topbar {
+  height: 76px;
+  background: #fff;
+  border-bottom: 1px solid #e9edf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+}
+
+.marca, .usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #6255d0;
+  color: white;
+  border-radius: 12px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.marca h2 {
+  font-size: 19px;
+  margin: 0;
+  color: #202438;
+}
+
+.marca h2 span { color: #6255d0; }
+.marca small { color: #9298a8; font-size: 11px; }
+
+.usuario { color: #596174; font-size: 13px; }
+.estado {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22b573;
+}
+
+.avatar {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  background: #eeecff;
+  color: #6255d0;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  .topbar { padding: 0 15px; }
+  .usuario span, .usuario .estado { display: none; }
+}

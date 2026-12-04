@@ -1,66 +1,28 @@
-<main class="contenedor">
+﻿<app-header></app-header>
 
-  <h1>Catálogo de productos</h1>
+<div class="estructura">
+  <app-sidebar></app-sidebar>
 
-  <div class="buscador">
-    <label for="buscar">Buscar por nombre</label>
+  <main class="contenido">
+    <section class="bienvenida">
+      <div>
+        <span class="etiqueta">CENTRO DE CONTROL</span>
+        <h1>Dashboard de productos</h1>
+        <p>Administra tu catálogo y consulta el estado de tu inventario.</p>
+      </div>
+      <div class="fecha">PANEL DE ADMINISTRACIÓN</div>
+    </section>
 
-    <input
-      id="buscar"
-      type="text"
-      placeholder="Escribe el nombre de un producto"
-      (input)="actualizarBusqueda($event)"
-    >
-  </div>
+    <app-statistics></app-statistics>
 
-  <p class="contador">
-    Productos encontrados: {{ productosFiltrados().length }}
-  </p>
+    <app-charts></app-charts>
 
-  @if (productosFiltrados().length === 0) {
-    <p class="sin-resultados">
-      No se encontraron productos
-    </p>
-  }
+    <app-product-list></app-product-list>
 
-  <section class="catalogo">
+    <app-product-form></app-product-form>
 
-    @for (producto of productosFiltrados(); track producto.id) {
-
-      <article class="tarjeta">
-
-        <div class="encabezado">
-          <span class="id">ID: {{ producto.id }}</span>
-
-          <span
-            class="disponibilidad"
-            [class.agotado]="producto.existencias === 0"
-          >
-            {{ producto.existencias | disponibilidad }}
-          </span>
-        </div>
-
-        <h2>{{ producto.nombre | uppercase }}</h2>
-
-        <p>
-          <strong>Categoría:</strong>
-          {{ producto.categoria }}
-        </p>
-
-        <p>
-          <strong>Precio:</strong>
-          {{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}
-        </p>
-
-        <p>
-          <strong>Existencias:</strong>
-          {{ producto.existencias }}
-        </p>
-
-      </article>
-
-    }
-
-  </section>
-
-</main>
+    <footer>
+      ProductAdmin · Sistema de administración de productos con Angular y RxJS
+    </footer>
+  </main>
+</div>

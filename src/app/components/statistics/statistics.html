@@ -1,0 +1,38 @@
+﻿<section id="resumen" class="estadisticas">
+  @if (estadisticas$ | async; as datos) {
+    <article class="tarjeta morada">
+      <div class="icono">▣</div>
+      <p>Total de productos</p>
+      <h2>{{ datos.total }}</h2>
+      <small>Productos registrados</small>
+    </article>
+
+    <article class="tarjeta verde">
+      <div class="icono">$</div>
+      <p>Precio promedio</p>
+      <h2>{{ datos.promedio | currency:'MXN':'symbol':'1.2-2' }}</h2>
+      <small>Valor promedio del catálogo</small>
+    </article>
+
+    <article class="tarjeta naranja">
+      <div class="icono">↓</div>
+      <p>Precio mínimo</p>
+      <h2>{{ datos.minimo | currency:'MXN':'symbol':'1.2-2' }}</h2>
+      <small>Producto más económico</small>
+    </article>
+
+    <article class="tarjeta azul">
+      <div class="icono">↑</div>
+      <p>Precio máximo</p>
+      <h2>{{ datos.maximo | currency:'MXN':'symbol':'1.2-2' }}</h2>
+      <small>Producto más costoso</small>
+    </article>
+
+    <article class="tarjeta gris">
+      <div class="icono">▤</div>
+      <p>Existencias totales</p>
+      <h2>{{ datos.existenciasTotales }}</h2>
+      <small>Unidades en inventario</small>
+    </article>
+  }
+</section>

@@ -1,0 +1,66 @@
+﻿<section id="registro" class="formulario-panel">
+  <div class="titulo">
+    <div>
+      <span class="etiqueta">INVENTARIO</span>
+      <h2>Registrar producto</h2>
+      <p>Agrega un nuevo artículo al catálogo.</p>
+    </div>
+    <span class="icono">＋</span>
+  </div>
+
+  <form [formGroup]="formulario" (ngSubmit)="registrar()">
+
+    <div class="campos">
+      <div class="campo">
+        <label>Nombre del producto</label>
+        <input type="text" formControlName="nombre" placeholder="Ej. Laptop HP">
+        @if (formulario.controls.nombre.touched && formulario.controls.nombre.invalid) {
+          <small class="error">Escribe al menos 3 caracteres.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label>Categoría</label>
+        <select formControlName="categoria">
+          @for (cat of categorias; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Precio (MXN)</label>
+        <input type="number" min="0.01" step="0.01" formControlName="precio">
+        @if (formulario.controls.precio.touched && formulario.controls.precio.invalid) {
+          <small class="error">El precio debe ser mayor a cero.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label>Existencias</label>
+        <input type="number" min="0" step="1" formControlName="existencias">
+        @if (formulario.controls.existencias.touched && formulario.controls.existencias.invalid) {
+          <small class="error">Las existencias no pueden ser negativas.</small>
+        }
+      </div>
+
+      <div class="campo completo">
+        <label>Descripción</label>
+        <textarea rows="3" formControlName="descripcion" placeholder="Describe el producto..."></textarea>
+      </div>
+
+      <div class="campo completo">
+        <label>URL de la imagen</label>
+        <input type="url" formControlName="imagen" placeholder="https://ejemplo.com/imagen.jpg">
+        <small>Si no agregas una imagen, se utilizará una imagen predeterminada.</small>
+      </div>
+    </div>
+
+    <div class="acciones">
+      @if (mensaje) {
+        <span class="mensaje">{{ mensaje }}</span>
+      }
+      <button type="submit">＋ Registrar producto</button>
+    </div>
+  </form>
+</section>

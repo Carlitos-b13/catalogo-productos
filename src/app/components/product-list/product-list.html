@@ -1,0 +1,80 @@
+﻿<section id="productos" class="productos-panel">
+
+  <div class="encabezado">
+    <div>
+      <span class="etiqueta">CATÁLOGO</span>
+      <h2>Productos registrados</h2>
+      <p>Consulta y administra tu inventario.</p>
+    </div>
+  </div>
+
+  <app-product-search></app-product-search>
+
+  @if (productos$ | async; as productos) {
+    <div class="contador">
+      Mostrando <strong>{{ productos.length }}</strong> productos
+    </div>
+
+    @if (productos.length > 0) {
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>PRODUCTO</th>
+              <th>CATEGORÍA</th>
+              <th>PRECIO</th>
+              <th>EXISTENCIAS</th>
+              <th>ESTADO</th>
+              <th>ACCIÓN</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (producto of productos; track producto.id) {
+              <tr>
+                <td>
+                  <div class="producto-info">
+                    <img
+                      [src]="producto.imagen"
+                      [alt]="producto.nombre"
+                      (error)="$any($event.target).src='https://placehold.co/100x100?text=Producto'">
+                    <div>
+                      <strong>{{ producto.nombre }}</strong>
+                      <small>{{ producto.descripcion }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td><span class="categoria">{{ producto.categoria }}</span></td>
+                <td class="precio">{{ producto.precio | currency:'MXN':'symbol':'1.2-2' }}</td>
+                <td>{{ producto.existencias }}</td>
+                <td>
+                  @if (producto.existencias > 0) {
+                    <span class="disponible">Disponible</span>
+                  } @else {
+                    <span class="agotado">Agotado</span>
+                  }
+                </td>
+                <td>
+                  <button
+                    class="eliminar"
+                    type="button"
+                    (click)="eliminar(producto.id, producto.nombre)"
+                    title="Eliminar producto">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="vacio">
+        <span>⌕</span>
+        <h3>No se encontraron productos</h3>
+        <p>Prueba con otra búsqueda o categoría.</p>
+      </div>
+    }
+  }
+</section>

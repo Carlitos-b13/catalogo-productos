@@ -1,43 +1,23 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { CurrencyPipe, UpperCasePipe } from '@angular/common';
-import { ProductosService } from './productos.service';
-import { DisponibilidadPipe } from './disponibilidad.pipe';
-
-export interface Producto {
-  id: number;
-  nombre: string;
-  categoria: string;
-  precio: number;
-  existencias: number;
-}
+﻿import { Component } from '@angular/core';
+import { HeaderComponent } from './components/header/header';
+import { SidebarComponent } from './components/sidebar/sidebar';
+import { StatisticsComponent } from './components/statistics/statistics';
+import { ProductFormComponent } from './components/product-form/product-form';
+import { ProductListComponent } from './components/product-list/product-list';
+import { ChartsComponent } from './components/charts/charts';
 
 @Component({
   selector: 'app-root',
-  imports: [CurrencyPipe, UpperCasePipe, DisponibilidadPipe],
+  standalone: true,
+  imports: [
+    HeaderComponent,
+    SidebarComponent,
+    StatisticsComponent,
+    ProductFormComponent,
+    ProductListComponent,
+    ChartsComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  private productosService = inject(ProductosService);
-
-  productos = this.productosService.getProductos();
-
-  busqueda = signal('');
-
-  productosFiltrados = computed(() => {
-    const texto = this.busqueda().trim().toLowerCase();
-
-    if (!texto) {
-      return this.productos;
-    }
-
-    return this.productos.filter(producto =>
-      producto.nombre.toLowerCase().includes(texto)
-    );
-  });
-
-  actualizarBusqueda(event: Event) {
-    const input = event.target as HTMLInputElement;
-    this.busqueda.set(input.value);
-  }
-}
+export class App {}
